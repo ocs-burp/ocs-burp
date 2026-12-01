@@ -1,0 +1,166 @@
+{
+  "day": 1,
+  "volume": 1,
+  "title": "Primal Actions & Elements",
+  "cipher_focus": ["W = В", "J = Й", "CH = Х", "CZ = Ч", "Ć = ТЬ", "Ń = НЬ"],
+  "lemmas": [
+    {
+      "id": "001",
+      "pos": "verb",
+      "gloss": "give (imperative)",
+      "ocs": { "text": "ДАЖДЬ", "translit": "daždĭ" },
+      "burp": {
+        "bul": { "text": "Дай", "audio": "audio/bul/001.mp3" },
+        "ukr": { "text": "Дай", "audio": "audio/ukr/001.mp3" },
+        "rus": { "text": "Дай", "audio": "audio/rus/001.mp3" },
+        "pol": { "text": "Daj", "audio": "audio/pol/001.mp3" }
+      }
+    },
+    {
+      "id": "002",
+      "pos": "verb",
+      "gloss": "take (imperative)",
+      "ocs": { "text": "ВЪЗЬМИ", "translit": "vŭzĭmi" },
+      "burp": {
+        "bul": { "text": "Вземи", "audio": "audio/bul/002.mp3" },
+        "ukr": { "text": "Візьми", "audio": "audio/ukr/002.mp3" },
+        "rus": { "text": "Возьми", "audio": "audio/rus/002.mp3" },
+        "pol": { "text": "Weź", "audio": "audio/pol/002.mp3" }
+      }
+    },
+    {
+      "id": "003",
+      "pos": "verb",
+      "gloss": "kill (infinitive)",
+      "ocs": { "text": "ОУБИТИ", "translit": "ubiti" },
+      "burp": {
+        "bul": { "text": "Убия", "audio": "audio/bul/003.mp3" },
+        "ukr": { "text": "Убити", "audio": "audio/ukr/003.mp3" },
+        "rus": { "text": "Убить", "audio": "audio/rus/003.mp3" },
+        "pol": { "text": "Ubić", "audio": "audio/pol/003.mp3" }
+      }
+    },
+    {
+      "id": "004",
+      "pos": "verb",
+      "gloss": "see (past, 1sg)",
+      "ocs": { "text": "ВИДѢХЪ", "translit": "viděkhŭ" },
+      "burp": {
+        "bul": { "text": "Видях", "audio": "audio/bul/004.mp3" },
+        "ukr": { "text": "Видів", "audio": "audio/ukr/004.mp3" },
+        "rus": { "text": "Видел", "audio": "audio/rus/004.mp3" },
+        "pol": { "text": "Widziałem", "audio": "audio/pol/004.mp3" }
+      }
+    },
+    {
+      "id": "005",
+      "pos": "verb",
+      "gloss": "speak / say (past, 1sg)",
+      "ocs": { "text": "РЕКОХЪ", "translit": "rekhŭ" },
+      "burp": {
+        "bul": { "text": "Рекох", "audio": "audio/bul/005.mp3" },
+        "ukr": { "text": "Рік", "audio": "audio/ukr/005.mp3" },
+        "rus": { "text": "Рёк", "audio": "audio/rus/005.mp3" },
+        "pol": { "text": "Rzekłem", "audio": "audio/pol/005.mp3" }
+      }
+    },
+    {
+      "id": "006",
+      "pos": "noun",
+      "gloss": "bread",
+      "ocs": { "text": "ХЛѢБЪ", "translit": "khlěbŭ" },
+      "burp": {
+        "bul": { "text": "Хляб", "audio": "audio/bul/006.mp3" },
+        "ukr": { "text": "Хліб", "audio": "audio/ukr/006.mp3" },
+        "rus": { "text": "Хлеб", "audio": "audio/rus/006.mp3" },
+        "pol": { "text": "Chleb", "audio": "audio/pol/006.mp3" }
+      }
+    },
+    {
+      "id": "007",
+      "pos": "noun",
+      "gloss": "water",
+      "ocs": { "text": "ВОДА", "translit": "voda" },
+      "burp": {
+        "bul": { "text": "Вода", "audio": "audio/bul/007.mp3" },
+        "ukr": { "text": "Вода", "audio": "audio/ukr/007.mp3" },
+        "rus": { "text": "Вода", "audio": "audio/rus/007.mp3" },
+        "pol": { "text": "Woda", "audio": "audio/pol/007.mp3" }
+      }
+    },
+    {
+      "id": "008",
+      "pos": "noun",
+      "gloss": "blood",
+      "ocs": { "text": "КРЪВЬ", "translit": "krŭvĭ" },
+      "burp": {
+        "bul": { "text": "Кръв", "audio": "audio/bul/008.mp3" },
+        "ukr": { "text": "Кров", "audio": "audio/ukr/008.mp3" },
+        "rus": { "text": "Кровь", "audio": "audio/rus/008.mp3" },
+        "pol": { "text": "Krew", "audio": "audio/pol/008.mp3" }
+      }
+    },
+    {
+      "id": "009",
+      "pos": "noun",
+      "gloss": "stone",
+      "ocs": { "text": "КАМЫ", "translit": "kamy" },
+      "burp": {
+        "bul": { "text": "Камък", "audio": "audio/bul/009.mp3" },
+        "ukr": { "text": "Камінь", "audio": "audio/ukr/009.mp3" },
+        "rus": { "text": "Камень", "audio": "audio/rus/009.mp3" },
+        "pol": { "text": "Kamień", "audio": "audio/pol/009.mp3" }
+      }
+    },
+    {
+      "id": "010",
+      "pos": "noun",
+      "gloss": "sword",
+      "ocs": { "text": "МЕЧЬ", "translit": "mečĭ" },
+      "burp": {
+        "bul": { "text": "Меч", "audio": "audio/bul/010.mp3" },
+        "ukr": { "text": "Меч", "audio": "audio/ukr/010.mp3" },
+        "rus": { "text": "Меч", "audio": "audio/rus/010.mp3" },
+        "pol": { "text": "Miecz", "audio": "audio/pol/010.mp3" }
+      }
+    },
+    {
+      "id": "011",
+      "pos": "noun",
+      "gloss": "word",
+      "ocs": { "text": "СЛОВО", "translit": "slovo" },
+      "burp": {
+        "bul": { "text": "Слово", "audio": "audio/bul/011.mp3" },
+        "ukr": { "text": "Слово", "audio": "audio/ukr/011.mp3" },
+        "rus": { "text": "Слово", "audio": "audio/rus/011.mp3" },
+        "pol": { "text": "Słowo", "audio": "audio/pol/011.mp3" }
+      }
+    }
+  ],
+  "drills": [
+    {
+      "gloss": "Give bread.",
+      "ocs": "ДАЖДЬ ХЛѢБЪ",
+      "bul": "Дай хляб.",
+      "ukr": "Дай хліб.",
+      "rus": "Дай хлеб.",
+      "pol": "Daj chleb."
+    },
+    {
+      "gloss": "Take the sword.",
+      "ocs": "ВЪЗЬМИ МЕЧЬ",
+      "bul": "Вземи меча.",
+      "ukr": "Візьми меч.",
+      "rus": "Возьми меч.",
+      "pol": "Weź miecz."
+    },
+    {
+      "gloss": "I saw blood.",
+      "ocs": "ВИДѢХЪ КРЪВЬ",
+      "bul": "Видях кръв.",
+      "ukr": "Я видів кров.",
+      "rus": "Я видел кровь.",
+      "pol": "Widziałem krew."
+    }
+  ]
+}
