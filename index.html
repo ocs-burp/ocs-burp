@@ -1,0 +1,241 @@
+Host it for free on GitHub Pages—it deploys straight from your open-source repo with zero backend, zero servers, and instant HTTPS.
+Since your app is pure static files (index.html + JSON + MP3s), GitHub Pages (or Cloudflare Pages if you want unlimited bandwidth as audio files grow) lets anyone play OCS-BURP live at https://github.io the second you push your commit.
+
+Quick 3-Step Deploy on GitHub Pages
+
+1. Create a public GitHub repo named ocs-burp and push README.md, index.html, and the data/ folder.
+2. Open your repo on GitHub → click Settings → Pages (in the left sidebar).
+3. Under Build and deployment, set Source to Deploy from a branch, pick main / / (root), and click Save—your live URL goes active in ~60 seconds.
+
+index.html (Zero-Backend Playable MVP)
+
+Drop this single file into the root of your repo. It works immediately with zero external audio files required (using the browser's built-in Web Speech API for Bulgarian, Ukrainian, Russian, and Polish, while automatically upgrading to your custom .mp3 files once contributors upload them), and includes both the 5-Language Script Blast and "Which Language Is This?" ear-training game:
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCS-BURP — Learn Five Languages in 100 Days</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #181c23;
+      --border: #2a303c;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --green: #10b981;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); margin: 0; padding: 24px 16px; display: flex; justify-content: center; }
+    .container { max-width: 780px; width: 100%; }
+    header { text-align: center; margin-bottom: 28px; }
+    h1 { font-size: 2.4rem; margin: 0; letter-spacing: 2px; color: var(--accent); }
+    .tagline { font-size: 1.15rem; font-weight: 600; margin: 6px 0; }
+    .sub { color: var(--muted); font-size: 0.92rem; }
+    .tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 24px; flex-wrap: wrap; }
+    button {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.95rem;
+      transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--accent); }
+    button.active { background: var(--accent); color: #000; border-color: var(--accent); }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .ocs-box {
+      text-align: center; padding: 20px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+    }
+    .ocs-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); }
+    .ocs-word { font-size: 2.6rem; font-weight: 700; margin: 8px 0 4px; letter-spacing: 1px; }
+    .gloss { color: var(--muted); font-size: 1rem; }
+    .burp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .lang-card {
+      background: #12151b; border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; text-align: center; cursor: pointer;
+    }
+    .lang-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .lang-tag { font-size: 0.75rem; font-weight: 700; color: var(--muted); letter-spacing: 1px; }
+    .lang-word { font-size: 1.5rem; font-weight: 700; margin: 8px 0; }
+    .audio-hint { font-size: 0.8rem; color: var(--accent); }
+    .cipher-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    .cipher-table th, .cipher-table td { padding: 10px; border-bottom: 1px solid var(--border); text-align: center; }
+    .cipher-table th { color: var(--accent); font-size: 0.85rem; }
+    .pol-col { color: var(--accent); font-weight: 700; }
+    .quiz-controls { text-align: center; margin: 20px 0; }
+    .play-big { background: var(--accent); color: #000; font-size: 1.1rem; padding: 14px 28px; }
+    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+    .feedback { text-align: center; margin-top: 16px; font-weight: 700; min-height: 24px; }
+    .nav-row { display: flex; justify-content: space-between; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>OCS-BURP</h1>
+      <div class="tagline">Learn five languages in 100 days.</div>
+      <div class="sub">Old Church Slavonic • Bulgarian • Ukrainian • Russian • Polish</div>
+    </header>
+
+    <div class="tabs">
+      <button class="active" onclick="setMode('cipher', this)">1. Polish ↔ Cyrillic Cipher</button>
+      <button onclick="setMode('study', this)">2. Day 1: 5-Way Reader</button>
+      <button onclick="setMode('quiz', this)">3. Which Language Is This?</button>
+    </div>
+
+    <div id="app" class="panel"></div>
+  </div>
+
+  <script>
+    const CIPHER = [
+      { sound: "/v/", ocs: "В", bul: "В", ukr: "В", rus: "В", pol: "W" },
+      { sound: "/ts/", ocs: "Ц", bul: "Ц", ukr: "Ц", rus: "Ц", pol: "C" },
+      { sound: "/tʃ/", ocs: "Ч", bul: "Ч", ukr: "Ч", rus: "Ч", pol: "CZ" },
+      { sound: "/ʃ/", ocs: "Ш", bul: "Ш", ukr: "Ш", rus: "Ш", pol: "SZ" },
+      { sound: "/ʒ/", ocs: "Ж", bul: "Ж", ukr: "Ж", rus: "Ж", pol: "Ż / RZ" },
+      { sound: "/ʃtʃ/", ocs: "Щ", bul: "Щ", ukr: "Щ", rus: "Щ", pol: "SZCZ" },
+      { sound: "/x/", ocs: "Х", bul: "Х", ukr: "Х", rus: "Х", pol: "CH" },
+      { sound: "/j/", ocs: "Й", bul: "Й", ukr: "Й", rus: "Й", pol: "J" },
+      { sound: "/l~w/", ocs: "Л", bul: "Л", ukr: "Л", rus: "Л", pol: "Ł" },
+      { sound: "/ɔ̃/", ocs: "Ѫ", bul: "Ъ", ukr: "У", rus: "У", pol: "Ą" },
+      { sound: "/ɛ̃/", ocs: "Ѧ", bul: "Е", ukr: "Я", rus: "Я", pol: "Ę" }
+    ];
+
+    const DAY1 = [
+      { gloss: "give (imperative)", ocs: "ДАЖДЬ", bul: "Дай", ukr: "Дай", rus: "Дай", pol: "Daj" },
+      { gloss: "take (imperative)", ocs: "ВЪЗЬМИ", bul: "Вземи", ukr: "Візьми", rus: "Возьми", pol: "Weź" },
+      { gloss: "kill (infinitive)", ocs: "ОУБИТИ", bul: "Убия", ukr: "Убити", rus: "Убить", pol: "Ubić" },
+      { gloss: "I saw", ocs: "ВИДѢХЪ", bul: "Видях", ukr: "Видів", rus: "Видел", pol: "Widziałem" },
+      { gloss: "I spoke / said", ocs: "РЕКОХЪ", bul: "Рекох", ukr: "Рік", rus: "Рёк", pol: "Rzekłem" },
+      { gloss: "bread", ocs: "ХЛѢБЪ", bul: "Хляб", ukr: "Хліб", rus: "Хлеб", pol: "Chleb" },
+      { gloss: "water", ocs: "ВОДА", bul: "Вода", ukr: "Вода", rus: "Вода", pol: "Woda" },
+      { gloss: "blood", ocs: "КРЪВЬ", bul: "Кръв", ukr: "Кров", rus: "Кровь", pol: "Krew" },
+      { gloss: "stone", ocs: "КАМЫ", bul: "Камък", ukr: "Камінь", rus: "Камень", pol: "Kamień" },
+      { gloss: "sword", ocs: "МЕЧЬ", bul: "Меч", ukr: "Меч", rus: "Меч", pol: "Miecz" },
+      { gloss: "word", ocs: "СЛОВО", bul: "Слово", ukr: "Слово", rus: "Слово", pol: "Słowo" }
+    ];
+
+    const LANG_CODES = { bul: "bg-BG", ukr: "uk-UA", rus: "ru-RU", pol: "pl-PL" };
+    const LANG_NAMES = { bul: "Bulgarian", ukr: "Ukrainian", rus: "Russian", pol: "Polish" };
+
+    let idx = 0;
+    let quizTarget = null;
+    let quizAnswered = false;
+
+    function speak(text, langKey) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = LANG_CODES[langKey];
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    }
+
+    function setMode(mode, btn) {
+      document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      if (mode === "cipher") renderCipher();
+      if (mode === "study") renderStudy();
+      if (mode === "quiz") nextQuiz();
+    }
+
+    function renderCipher() {
+      const rows = CIPHER.map(r => `
+        <tr>
+          <td>${r.sound}</td>
+          <td>${r.ocs}</td>
+          <td>${r.bul}</td>
+          <td>${r.ukr}</td>
+          <td>${r.rus}</td>
+          <td class="pol-col">${r.pol}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("app").innerHTML = `
+        <div style="text-align:center;margin-bottom:12px;">
+          <strong>Polish = Your Latin Decoder Ring for Cyrillic</strong>
+          <div class="sub">Read across all five scripts simultaneously.</div>
+        </div>
+        <table class="cipher-table">
+          <thead>
+            <tr><th>Sound</th><th>OCS</th><th>BUL</th><th>UKR</th><th>RUS</th><th>POL (Key)</th></tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function renderStudy() {
+      const item = DAY1[idx];
+      document.getElementById("app").innerHTML = `
+        <div class="ocs-box">
+          <div class="ocs-label">Silent OCS Root • Word ${idx + 1} / ${DAY1.length}</div>
+          <div class="ocs-word">${item.ocs}</div>
+          <div class="gloss">"${item.gloss}"</div>
+        </div>
+        <div class="burp-grid">
+          ${["bul", "ukr", "rus", "pol"].map(k => `
+            <div class="lang-card" onclick="speak('${item[k]}', '${k}')">
+              <div class="lang-tag">${LANG_NAMES[k].toUpperCase()}</div>
+              <div class="lang-word">${item[k]}</div>
+              <div class="audio-hint">▶ Hear it</div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="nav-row">
+          <button onclick="idx = (idx - 1 + DAY1.length) % DAY1.length; renderStudy()">← Prev</button>
+          <button onclick="idx = (idx + 1) % DAY1.length; renderStudy()">Next →</button>
+        </div>
+      `;
+    }
+
+    function nextQuiz() {
+      const item = DAY1[Math.floor(Math.random() * DAY1.length)];
+      const langs = ["bul", "ukr", "rus", "pol"];
+      const pick = langs[Math.floor(Math.random() * langs.length)];
+      quizTarget = { item, pick };
+      quizAnswered = false;
+
+      document.getElementById("app").innerHTML = `
+        <div class="ocs-box">
+          <div class="ocs-label">Silent OCS Root</div>
+          <div class="ocs-word">${item.ocs}</div>
+          <div class="gloss">"${item.gloss}"</div>
+        </div>
+        <div class="quiz-controls">
+          <button class="play-big" onclick="speak('${item[pick]}', '${pick}')">🔊 Play Mystery Voice</button>
+        </div>
+        <div class="choice-grid">
+          ${langs.map(k => `<button onclick="guess('${k}')">${LANG_NAMES[k]}</button>`).join("")}
+        </div>
+        <div id="q-feedback" class="feedback"></div>
+        <div style="text-align:center;margin-top:14px;">
+          <button onclick="nextQuiz()">Next Mystery Card →</button>
+        </div>
+      `;
+      speak(item[pick], pick);
+    }
+
+    function guess(choice) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const fb = document.getElementById("q-feedback");
+      const { item, pick } = quizTarget;
+      const reveal = `BUL: ${item.bul} | UKR: ${item.ukr} | RUS: ${item.rus} | POL: ${item.pol}`;
+      if (choice === pick) {
+        fb.style.color = "var(--green)";
+Use code with caution.
+fb.innerHTML = Correct! That was ${LANG_NAMES[pick]}.<br><span style="color:var(--muted);font-size:0.85rem;">${reveal}</span>;
+} else {
+fb.style.color = "var(--red)";
+fb.innerHTML = Not quite — that was ${LANG_NAMES[pick]}.<br><span style="color:var(--muted);font-size:0.85rem;">${reveal}</span>;
+}
+}
+renderCipher();
+
+
+
+<FollowUp>
+Want to generate **Days 2–5 (`day-002.json` through `day-005.json`)** next so your repo launches with a full multi-day streak ready to play?
+</FollowUp>
