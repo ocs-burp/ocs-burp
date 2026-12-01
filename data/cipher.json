@@ -1,0 +1,17 @@
+{
+  "title": "Polish-to-Cyrillic Sound Cipher",
+  "description": "Use Polish Latin orthography as a direct phonetic key to decode OCS and BURP Cyrillic.",
+  "mappings": [
+    { "phoneme": "/v/", "ocs": "В", "bul": "В", "ukr": "В", "rus": "В", "pol": "W", "note": "Cyrillic В is always Latin V/Polish W" },
+    { "phoneme": "/ts/", "ocs": "Ц", "bul": "Ц", "ukr": "Ц", "rus": "Ц", "pol": "C", "note": "Polish C is always 'ts', matching Cyrillic Ц" },
+    { "phoneme": "/tʃ/", "ocs": "Ч", "bul": "Ч", "ukr": "Ч", "rus": "Ч", "pol": "CZ", "note": "One Cyrillic letter = Polish digraph CZ" },
+    { "phoneme": "/ʃ/", "ocs": "Ш", "bul": "Ш", "ukr": "Ш", "rus": "Ш", "pol": "SZ", "note": "One Cyrillic letter = Polish digraph SZ" },
+    { "phoneme": "/ʒ/", "ocs": "Ж", "bul": "Ж", "ukr": "Ж", "rus": "Ж", "pol": "Ż / RZ", "note": "Voiced 'zh' sound" },
+    { "phoneme": "/ʃtʃ/ or /ʃt/", "ocs": "Щ", "bul": "Щ", "ukr": "Щ", "rus": "Щ", "pol": "SZCZ", "note": "Pronounced 'sht' in OCS/BUL; 'shch' in UKR/RUS/POL" },
+    { "phoneme": "/x/", "ocs": "Х", "bul": "Х", "ukr": "Х", "rus": "Х", "pol": "CH", "note": "Guttural 'kh' sound" },
+    { "phoneme": "/j/", "ocs": "Й / І", "bul": "Й", "ukr": "Й", "rus": "Й", "pol": "J", "note": "Polish J is English Y" },
+    { "phoneme": "/l/ vs /w/", "ocs": "Л", "bul": "Л", "ukr": "Л", "rus": "Л", "pol": "Ł", "note": "Hard Slavic L shifted to a 'w' sound in Polish Ł" },
+    { "phoneme": "/ɔ̃/ nasal", "ocs": "Ѫ", "bul": "Ъ", "ukr": "У", "rus": "У", "pol": "Ą", "note": "Polish Ą preserves the ancient OCS back nasal Ѫ" },
+    { "phoneme": "/ɛ̃/ nasal", "ocs": "Ѧ", "bul": "Е", "ukr": "Я", "rus": "Я", "pol": "Ę", "note": "Polish Ę preserves the ancient OCS front nasal Ѧ" }
+  ]
+}
